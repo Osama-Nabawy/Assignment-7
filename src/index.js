@@ -1,0 +1,12 @@
+const express = require("express");
+const { connectDB, sequelize } = require("./DB");
+const { userRouter } = require("./Modules");
+const app = express();
+const port = 3000;
+connectDB();
+sequelize.sync({});
+app.use(express.json());
+app.use("/user", userRouter);
+app.use("/post", postRouter);
+app.use("/comment", commentRouter);
+app.listen(port, () => console.log(`Example app listening on port ${port}!`));
